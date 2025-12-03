@@ -16,19 +16,15 @@
         <button type="submit" value="Save">Save File</button>
     </form>
 
-    <form id="delete_file_forms" class="delete_file_form" action="http://127.0.0.1:3000/delete_file" method="post"
-        enctype="multipart/form-data">
-        <input type="text" placeholder="Write the file name..." name="file" />
+    <form id="delete_file_form" class="delete_file_form">
+        <input id="file_name" type="text" placeholder="Write the file name..." name="fileToDelete" />
         <button type="submit" value="Delete">Delete File</button>
     </form>
 
     <table>
-        <colgroup span="4" class="columns"></colgroup>
+        <colgroup span="1" class="columns"></colgroup>
         <tr>
-            <th>File name</th>
-            <th>Size</th>
-            <th>Upload date</th>
-            <th>Extension</th>
+            <th>File Name</th>
         </tr>
         <% filesNames.forEach(function(name) { %>
             <tr>
@@ -42,14 +38,13 @@
     </table>
 </body>
 <script>
-const form = document.getElementById("upload_file_form");
+const uploadFileForm = document.getElementById("upload_file_form");
+uploadFileForm.addEventListener("submit", submitUploadFileForm);
 
-form.addEventListener("submit", submitForm);
-
-function submitForm(e) {
+function submitUploadFileForm(e) {
     e.preventDefault();
+
     const file = document.getElementById("upload_file");
-    console.log(file)
     const formData = new FormData();    
     formData.append("file", file.files[0]);
     
@@ -60,6 +55,27 @@ function submitForm(e) {
         .then((res) => console.log(window.location.reload()))
         .catch((err) => console.log("Error occured", err));
 }
+
+const deleteFileForm = document.getElementById("delete_file_form");
+deleteFileForm.addEventListener("submit", submitDeleteFileForm);
+const file_name = document.getElementById("file_name");
+
+function submitDeleteFileForm(e) {
+    e.preventDefault();
+
+    fetch("/delete_file", {
+        headers: {
+       'Content-Type': 'application/json'
+        },
+        method: 'DELETE',
+        body: JSON.stringify({
+            file_name: file_name.value
+        })
+    })
+        .then((res) => console.log(console.log(res)))
+        .catch((err) => console.log("Error occured", err));
+}
+
 </script>
 
 </html
