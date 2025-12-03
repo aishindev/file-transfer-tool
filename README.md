@@ -2,7 +2,7 @@
 
 File transfer tools is an application that sets up a NodeJS server on a PC or server to transfer files between devices using the same wifi network.
 
-![image alt](https://github.com/aishindev/)
+![image alt](https://github.com/aishindev/file-transfer-tool/blob/main/readme_files/file-transfer-tool-UI.png)
 
 ## Setup
 
