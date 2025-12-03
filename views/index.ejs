@@ -11,13 +11,13 @@
 <body>
     <h1>File Transfer Tool</h1>
 
-    <form id="upload_file_form" class="upload_file_form" method="post" enctype="multipart/form-data">
+    <form id="upload_file_form" method="post" enctype="multipart/form-data">
         <input id="upload_file" type="file"/>
         <button type="submit" value="Save">Save File</button>
     </form>
 
-    <form id="delete_file_form" class="delete_file_form">
-        <input id="file_name" type="text" placeholder="Write the file name..." name="fileToDelete" />
+    <form id="delete_file_form">
+        <input id="file_name" type="text" placeholder="Write the complete file name..." name="fileToDelete" />
         <button type="submit" value="Delete">Delete File</button>
     </form>
 
@@ -29,7 +29,7 @@
         <% filesNames.forEach(function(name) { %>
             <tr>
                 <td>
-                    <a href="http://127.0.0.1:3000/download_image/<%= name %>">
+                    <a href="download_image/<%= name %>">
                         <%= name %>
                     </a>
                 </td>
@@ -72,7 +72,7 @@ function submitDeleteFileForm(e) {
             file_name: file_name.value
         })
     })
-        .then((res) => console.log(console.log(res)))
+        .then((res) => console.log(window.location.reload()))
         .catch((err) => console.log("Error occured", err));
 }
 

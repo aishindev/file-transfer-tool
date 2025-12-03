@@ -11,23 +11,13 @@ a:visited {
   color: #c63b65;
 }
 
-img {
-  height: 24px;
-  width: 24px;
-}
-
-.submitButtom {
-  background-color: #3391ff;
-  color: white;
-}
-
-.upload_file_form {
+#upload_file_form {
   margin-top: 20px;
   margin-bottom: 20px;
   padding: 7px;
 }
 
-.upload_file_form button {
+#upload_file_form button {
   border: none;
   padding: 0.50rem 1.5rem;
   background-color: #3b6d3f;
@@ -36,13 +26,13 @@ img {
   border-radius: 0.5rem;
 }
 
-.delete_file_form {
+#delete_file_form {
   margin-top: 20px;
   margin-bottom: 20px;
   padding: 7px;
 }
 
-.delete_file_form button {
+#delete_file_form button {
   border: none;
   padding: 0.50rem 1.5rem;
   background-color: #6d3b3b;
@@ -61,8 +51,6 @@ td, th {
   border: 1px solid #ddd;
   padding: 8px;
 }
-
-tr:hover {background-color: #ddd;}
 
 th {
   padding-top: 12px;

@@ -1,14 +1,12 @@
 {
   "name": "file-transfer-tool",
-  "version": "0.0.1",
-  "description": "tools for transfer files on local red",
+  "version": "1.0.0",
+  "description": "tool for transfer files on local red",
   "main": "index.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
   "author": "aishin",
   "license": "ISC",
   "dependencies": {
+    "dotenv": "^17.2.3",
     "ejs": "^3.1.10",
     "express": "^5.1.0",
     "multer": "^2.0.2"

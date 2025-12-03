@@ -1,3 +1,6 @@
+// General config
+require('dotenv').config({quiet: true})
+
 // Express config
 const express = require("express");
 const app = express();
@@ -8,7 +11,8 @@ app.use(express.static(__dirname + "/public"));
 app.use(express.json());
 
 // Network config
-const port = 3000;
+let host = process.env.PRIVATE_IP;
+const port = process.env.PORT;
 const path = require("path");
 
 // External package
@@ -29,42 +33,46 @@ const storage = multer.diskStorage({
 const upload = multer({ storage: storage });
 
 app.get("/", (req, res) => {
-  let filesNames = readFiles();
-
   res.render("index", {
-    filesNames,
+    filesNames: readFilesNames(),
   });
 });
 
-function readFiles() {
+function readFilesNames() {
   return fs.readdirSync("files/");
 }
 
-// Example /download_image/imagen1
 app.get("/download_image/:file_name", (req, res) => {
   let filename = req.params.file_name;
+  console.log("File Downloaded: " + filename);
   res.download(path.join(__dirname, `files/${filename}`));
 });
 
 app.post("/upload_file", upload.single("file"), (req, res) => {
+  if(req.file === undefined) return res.json({ operationSuccess: false });
+  console.log(req.file.originalname);
   res.json({ operationSuccess: true });
 });
 
 app.delete("/delete_file", (req, res) => {
   let { file_name } = req.body;
-
-  if(file_name === undefined) return res.json({ operationSuccess: false });
   
   fs.unlink("files/" + file_name, (err) => {
-    if (err) console.log(err);
-    else {
-      console.log("\nDeleted file: " + file_name);
+    if (err) { 
+      console.log("The user try: " + file_name);
+      switch(err.errno){
+        case -21: console.log("Error, file name not provided");
+        break;
+        case -2: console.log("Error, File dont exist");
+        break;
+        default: console.log(err)
+      }; 
+      return res.json({ operationSuccess: false })
     }
+    else { console.log("Deleted file: " + file_name); res.json({ operationSuccess: true })}
   });
-
-  res.json({ operationSuccess: true });
 });
 
-app.listen(port, () => {
-  console.log(`Example app listening on port ${port}`);
+app.listen(port, host, () => {
+  console.log(`App working at the url: ${host}:${port}`);
 });
