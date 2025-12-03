@@ -45,7 +45,8 @@ app.get('/download_image/:file_name', (req, res) => {
   res.download(path.join(__dirname, `files/${filename}`))
 })
 
-app.post('/upload_image', upload.single('file'), (req, res) => {
+app.post('/upload_file', upload.single('file'), (req, res) => {
+  console.log(req.file)
   res.json({operationSuccess: true})  
 })
 
