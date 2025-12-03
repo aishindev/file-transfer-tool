@@ -1,0 +1,12 @@
+body {
+  color: #fff;
+  background-color: #1c1b22;
+}
+
+a {
+  color: #3391ff;
+}
+
+a:visited {
+  color: #c63b65;
+}
