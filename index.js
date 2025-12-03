@@ -1,10 +1,17 @@
+// Express config
 const express = require('express')
 const app = express()
+
+app.set('view engine', 'ejs');
+
+app.use(express.static(__dirname + '/public'));
+
+// Network config
 const port = 3000
 const path = require('path');
-const fs = require("fs")
 
-fs.unlink
+// External package
+const fs = require('fs');
 
 // Multer Config
 const multer  = require('multer')
@@ -20,23 +27,27 @@ const storage = multer.diskStorage({
 
 const upload = multer({ storage: storage })
 
-
 app.get('/', (req, res) => {
-  res.sendFile(path.join(__dirname, 'frontend/index.html'))
+  let filesNames = readFiles();
+
+  res.render('index', {
+    filesNames
+  });
 })
+
+function readFiles() {
+  return fs.readdirSync("files/")
+}
 
 // Example /download_image/imagen1
 app.get('/download_image/:file_name', (req, res) => {
   let filename = req.params.file_name;
-  console.log(filename)
-  res.json({funciona: "si"})
-  //res.download(path.join(__dirname, 'imagen.png'))
+  res.download(path.join(__dirname, `files/${filename}`))
 })
 
 app.post('/upload_image', upload.single('file'), (req, res) => {
   res.json({operationSuccess: true})  
 })
-
 
 app.listen(port, () => {
   console.log(`Example app listening on port ${port}`)
